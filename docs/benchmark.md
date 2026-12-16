@@ -71,22 +71,22 @@ validation, projection, the execution checksum and per-batch parser teardown.
 
 | Key set               | jparser build | jparser MiB/s | simdjson MiB/s | median ratio | paired ratios                         |
 | --------------------- | ------------- | ------------: | -------------: | -----------: | ------------------------------------- |
-| narrow (6 columns)    | `sse2`        | 682.6         | 350.2          | 0.5288       | 0.538 / 0.539 / 0.482 / 0.478 / 0.529 |
-| narrow (6 columns)    | `avx2`        | 729.5         | 358.0          | 0.4899       | 0.511 / 0.491 / 0.490 / 0.439 / 0.463 |
-| wide (all 16 columns) | `sse2`        | 562.2         | 297.7          | 0.5296       | 0.510 / 0.531 / 0.524 / 0.537 / 0.530 |
-| wide (all 16 columns) | `avx2`        | 626.1         | 302.3          | 0.4755       | 0.456 / 0.492 / 0.475 / 0.458 / 0.492 |
+| narrow (6 columns)    | `sse2`        | 663.7         | 352.0          | 0.5326       | 0.540 / 0.487 / 0.533 / 0.537 / 0.512 |
+| narrow (6 columns)    | `avx2`        | 712.5         | 354.5          | 0.4919       | 0.509 / 0.514 / 0.489 / 0.472 / 0.492 |
+| wide (all 16 columns) | `sse2`        | 561.3         | 295.5          | 0.5369       | 0.549 / 0.559 / 0.507 / 0.516 / 0.537 |
+| wide (all 16 columns) | `avx2`        | 635.9         | 297.1          | 0.4597       | 0.460 / 0.433 / 0.461 / 0.456 / 0.469 |
 
 Reading the table:
 
 - **The ordering is stable, the magnitude is not.** Every pair across every key
-  set put jparser below 0.55, but individual pairs ranged 0.44 to 0.54. The
-  reported number is the median of the paired ratios, and the spread is published
-  rather than averaged away.
-- **Key count moves both arms.** Going from 6 to all 16 keys cost jparser 18 %
-  and simdjson 15 % of throughput: with more selected keys, the simdjson
-  On-Demand pass does more work per document, and jparser fills more hit slots.
+  set and both builds put jparser between 0.43 and 0.56 of simdjson's decode CPU.
+  The reported number is the median of the paired ratios, and the spread is
+  published rather than averaged away.
+- **Key count moves both arms.** Going from 6 to all 16 keys cost jparser 15 % and
+  simdjson 16 % of throughput: with more selected keys the simdjson On-Demand
+  pass does more work per document, and jparser fills more hit slots.
 - **Vector width is a separate variable.** The default build is `sse2`; an
-  explicit `-mavx2` build lifts jparser throughput by 6.9 % at 6 keys and 11.4 %
+  explicit `-mavx2` build lifts jparser throughput by 7.4 % at 6 keys and 13.3 %
   at 16 keys. simdjson ran its AVX-512 implementation in both cases, so the
   comparison is not "same-width vectors on both sides" and must not be read that
   way.

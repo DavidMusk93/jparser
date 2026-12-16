@@ -21,14 +21,14 @@
   ],
   "pairs": 5,
   "corpus": {
-    "path": "/data00/home/sunmingqiang/Documents/flowkit/.tmp/module-extract-20261216/tpch/out/lineitem-sf1.jsonl",
+    "file": "lineitem-sf1.jsonl",
     "sha256": "c32dd2a75ff4978536212fd39be5a0c74d2d15cd73f84a73d2e426f4cfd1648d",
     "rows": 6001215,
     "payload_bytes": 2176150027,
     "mib": 2075.338
   },
   "harness": {
-    "path": "build/jparser_bench",
+    "file": "jparser_bench",
     "sha256": "54813d39b02d03408dd74e8bf7bc337fb7d722e47c1ee68264ed7e39ed233615",
     "bytes": 5078920
   },
@@ -47,7 +47,7 @@
     "batch_rows": 1024,
     "batch_bytes": 16777216,
     "pool_limit_bytes": 33554432,
-    "process_wall_s": 24.896
+    "process_wall_s": 22.85
   },
   "observations": [
     {
@@ -64,20 +64,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 3570.934899,
+        "debug_task_ms": 3717.118486,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 3586099975,
-          "native_cpu_ns": 3585499117,
-          "native_start_monotonic_ns": 14588266419266029,
-          "native_end_monotonic_ns": 14588270005366004,
+          "native_wall_ns": 3732873000,
+          "native_cpu_ns": 3732476548,
+          "native_start_monotonic_ns": 14589366527718337,
+          "native_end_monotonic_ns": 14589370260591337,
           "signature": "dc4af13f258b20c5",
           "backend": "sse2",
           "simdjson_implementation": "not-created",
-          "decode_cpu_ns": 3567471360,
-          "decode_wall_ns": 3570934899,
+          "decode_cpu_ns": 3713403735,
+          "decode_wall_ns": 3717118486,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -98,7 +98,7 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 9.286
+        "process_wall_s": 9.201
       },
       "simdjson": {
         "schema_version": 1,
@@ -108,20 +108,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 7004.450588,
+        "debug_task_ms": 6762.627369,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 7027827208,
-          "native_cpu_ns": 7027243244,
-          "native_start_monotonic_ns": 14588279487324505,
-          "native_end_monotonic_ns": 14588286515151713,
+          "native_wall_ns": 6777811890,
+          "native_cpu_ns": 6776848484,
+          "native_start_monotonic_ns": 14589379148783588,
+          "native_end_monotonic_ns": 14589385926595478,
           "signature": "dc4af13f258b20c5",
           "backend": "simdjson-validated-spans",
           "simdjson_implementation": "icelake",
-          "decode_cpu_ns": 7000220657,
-          "decode_wall_ns": 7004450588,
+          "decode_cpu_ns": 6757983241,
+          "decode_wall_ns": 6762627369,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -142,10 +142,10 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 16.56
+        "process_wall_s": 15.647
       },
-      "jparser_over_simdjson_decode_cpu": 0.5096227011690897,
-      "jparser_over_simdjson_native_cpu": 0.5102284057210301
+      "jparser_over_simdjson_decode_cpu": 0.5494840106248201,
+      "jparser_over_simdjson_native_cpu": 0.5507687764913588
     },
     {
       "pair": 2,
@@ -161,20 +161,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 3647.76404,
+        "debug_task_ms": 4050.450305,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 3665352651,
-          "native_cpu_ns": 3664874820,
-          "native_start_monotonic_ns": 14588308178566882,
-          "native_end_monotonic_ns": 14588311843919533,
+          "native_wall_ns": 4066617511,
+          "native_cpu_ns": 4065741141,
+          "native_start_monotonic_ns": 14589407981744869,
+          "native_end_monotonic_ns": 14589412048362380,
           "signature": "dc4af13f258b20c5",
           "backend": "sse2",
           "simdjson_implementation": "not-created",
-          "decode_cpu_ns": 3643741154,
-          "decode_wall_ns": 3647764040,
+          "decode_cpu_ns": 4046612922,
+          "decode_wall_ns": 4050450305,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -195,7 +195,7 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 9.529
+        "process_wall_s": 9.769
       },
       "simdjson": {
         "schema_version": 1,
@@ -205,20 +205,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 6861.130979,
+        "debug_task_ms": 7238.542018,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 6877066352,
-          "native_cpu_ns": 6876115704,
-          "native_start_monotonic_ns": 14588295469469138,
-          "native_end_monotonic_ns": 14588302346535490,
+          "native_wall_ns": 7254171454,
+          "native_cpu_ns": 7252721806,
+          "native_start_monotonic_ns": 14589395018527619,
+          "native_end_monotonic_ns": 14589402272699073,
           "signature": "dc4af13f258b20c5",
           "backend": "simdjson-validated-spans",
           "simdjson_implementation": "icelake",
-          "decode_cpu_ns": 6856953647,
-          "decode_wall_ns": 6861130979,
+          "decode_cpu_ns": 7233605157,
+          "decode_wall_ns": 7238542018,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -239,10 +239,10 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 15.792
+        "process_wall_s": 16.418
       },
-      "jparser_over_simdjson_decode_cpu": 0.5313935811122452,
-      "jparser_over_simdjson_native_cpu": 0.5329862058411925
+      "jparser_over_simdjson_decode_cpu": 0.5594185519075603,
+      "jparser_over_simdjson_native_cpu": 0.5605814271873094
     },
     {
       "pair": 3,
@@ -258,20 +258,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 3772.465511,
+        "debug_task_ms": 3565.682886,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 3788210394,
-          "native_cpu_ns": 3787673239,
-          "native_start_monotonic_ns": 14588318036755814,
-          "native_end_monotonic_ns": 14588321824966208,
+          "native_wall_ns": 3581568058,
+          "native_cpu_ns": 3581433722,
+          "native_start_monotonic_ns": 14589418102208966,
+          "native_end_monotonic_ns": 14589421683777024,
           "signature": "dc4af13f258b20c5",
           "backend": "sse2",
           "simdjson_implementation": "not-created",
-          "decode_cpu_ns": 3768869715,
-          "decode_wall_ns": 3772465511,
+          "decode_cpu_ns": 3562223659,
+          "decode_wall_ns": 3565682886,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -292,7 +292,7 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 9.955
+        "process_wall_s": 9.67
       },
       "simdjson": {
         "schema_version": 1,
@@ -302,20 +302,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 7198.365661,
+        "debug_task_ms": 7028.415129,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 7214831076,
-          "native_cpu_ns": 7214483582,
-          "native_start_monotonic_ns": 14588331117824175,
-          "native_end_monotonic_ns": 14588338332655251,
+          "native_wall_ns": 7046070645,
+          "native_cpu_ns": 7045541558,
+          "native_start_monotonic_ns": 14589430770064660,
+          "native_end_monotonic_ns": 14589437816135305,
           "signature": "dc4af13f258b20c5",
           "backend": "simdjson-validated-spans",
           "simdjson_implementation": "icelake",
-          "decode_cpu_ns": 7194255683,
-          "decode_wall_ns": 7198365661,
+          "decode_cpu_ns": 7024308350,
+          "decode_wall_ns": 7028415129,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -336,10 +336,10 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 16.556
+        "process_wall_s": 16.072
       },
-      "jparser_over_simdjson_decode_cpu": 0.5238720836549952,
-      "jparser_over_simdjson_native_cpu": 0.5250096137788951
+      "jparser_over_simdjson_decode_cpu": 0.5071280304771928,
+      "jparser_over_simdjson_native_cpu": 0.5083262503694113
     },
     {
       "pair": 4,
@@ -355,20 +355,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 3731.392364,
+        "debug_task_ms": 3630.121663,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 3746046890,
-          "native_cpu_ns": 3745638723,
-          "native_start_monotonic_ns": 14588359861912522,
-          "native_end_monotonic_ns": 14588363607959412,
+          "native_wall_ns": 3646491053,
+          "native_cpu_ns": 3646213230,
+          "native_start_monotonic_ns": 14589460087043011,
+          "native_end_monotonic_ns": 14589463733534064,
           "signature": "dc4af13f258b20c5",
           "backend": "sse2",
           "simdjson_implementation": "not-created",
-          "decode_cpu_ns": 3728236742,
-          "decode_wall_ns": 3731392364,
+          "decode_cpu_ns": 3626426954,
+          "decode_wall_ns": 3630121663,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -389,7 +389,7 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 9.383
+        "process_wall_s": 9.656
       },
       "simdjson": {
         "schema_version": 1,
@@ -399,20 +399,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 6951.620664,
+        "debug_task_ms": 7034.54734,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 6967197247,
-          "native_cpu_ns": 6965549988,
-          "native_start_monotonic_ns": 14588347269233508,
-          "native_end_monotonic_ns": 14588354236430755,
+          "native_wall_ns": 7051441759,
+          "native_cpu_ns": 7051049160,
+          "native_start_monotonic_ns": 14589447055946461,
+          "native_end_monotonic_ns": 14589454107388220,
           "signature": "dc4af13f258b20c5",
           "backend": "simdjson-validated-spans",
           "simdjson_implementation": "icelake",
-          "decode_cpu_ns": 6946445712,
-          "decode_wall_ns": 6951620664,
+          "decode_cpu_ns": 7030538954,
+          "decode_wall_ns": 7034547340,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -433,10 +433,10 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 15.818
+        "process_wall_s": 16.306
       },
-      "jparser_over_simdjson_decode_cpu": 0.5367114199941796,
-      "jparser_over_simdjson_native_cpu": 0.5377376846699617
+      "jparser_over_simdjson_decode_cpu": 0.5158106622731615,
+      "jparser_over_simdjson_native_cpu": 0.5171164102336226
     },
     {
       "pair": 5,
@@ -452,20 +452,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 3694.902117,
+        "debug_task_ms": 3701.186052,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 3709610813,
-          "native_cpu_ns": 3709257436,
-          "native_start_monotonic_ns": 14588370691614949,
-          "native_end_monotonic_ns": 14588374401225762,
+          "native_wall_ns": 3718177211,
+          "native_cpu_ns": 3718014856,
+          "native_start_monotonic_ns": 14589469753593167,
+          "native_end_monotonic_ns": 14589473471770378,
           "signature": "dc4af13f258b20c5",
           "backend": "sse2",
           "simdjson_implementation": "not-created",
-          "decode_cpu_ns": 3691653916,
-          "decode_wall_ns": 3694902117,
+          "decode_cpu_ns": 3697390978,
+          "decode_wall_ns": 3701186052,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -486,7 +486,7 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 10.794
+        "process_wall_s": 9.706
       },
       "simdjson": {
         "schema_version": 1,
@@ -496,20 +496,20 @@
         "latency_ms": null,
         "allocations": null,
         "wire_bytes": null,
-        "debug_task_ms": 6976.370858,
+        "debug_task_ms": 6890.979112,
         "metadata": {
           "rows": 6001215,
           "payload_bytes": 2176150027,
           "keys": 16,
-          "native_wall_ns": 6992100610,
-          "native_cpu_ns": 6989505580,
-          "native_start_monotonic_ns": 14588383058410956,
-          "native_end_monotonic_ns": 14588390050511566,
+          "native_wall_ns": 6906984951,
+          "native_cpu_ns": 6906623772,
+          "native_start_monotonic_ns": 14589482825968572,
+          "native_end_monotonic_ns": 14589489732953523,
           "signature": "dc4af13f258b20c5",
           "backend": "simdjson-validated-spans",
           "simdjson_implementation": "icelake",
-          "decode_cpu_ns": 6970176441,
-          "decode_wall_ns": 6976370858,
+          "decode_cpu_ns": 6886443514,
+          "decode_wall_ns": 6890979112,
           "batches": 5861,
           "batch_rows": 1024,
           "batch_bytes": 16777216,
@@ -530,32 +530,32 @@
           "decode_scope": "complete validation + projection + checksum + batch parser lifecycle",
           "resource_scope": "whole process including input and selected-arm warmup"
         },
-        "process_wall_s": 15.669
+        "process_wall_s": 16.256
       },
-      "jparser_over_simdjson_decode_cpu": 0.5296356479995167,
-      "jparser_over_simdjson_native_cpu": 0.5306895306892365
+      "jparser_over_simdjson_decode_cpu": 0.5369086336776421,
+      "jparser_over_simdjson_native_cpu": 0.5383259576224677
     }
   ],
   "summary": {
-    "median_jparser_over_simdjson_decode_cpu": 0.5296356479995167,
-    "median_jparser_over_simdjson_native_cpu": 0.5306895306892365,
+    "median_jparser_over_simdjson_decode_cpu": 0.5369086336776421,
+    "median_jparser_over_simdjson_native_cpu": 0.5383259576224677,
     "decode_ratios": [
-      0.5096227011690897,
-      0.5313935811122452,
-      0.5238720836549952,
-      0.5367114199941796,
-      0.5296356479995167
+      0.5494840106248201,
+      0.5594185519075603,
+      0.5071280304771928,
+      0.5158106622731615,
+      0.5369086336776421
     ],
     "native_ratios": [
-      0.5102284057210301,
-      0.5329862058411925,
-      0.5250096137788951,
-      0.5377376846699617,
-      0.5306895306892365
+      0.5507687764913588,
+      0.5605814271873094,
+      0.5083262503694113,
+      0.5171164102336226,
+      0.5383259576224677
     ],
-    "median_jparser_decode_cpu_ns": 3691653916,
-    "median_simdjson_decode_cpu_ns": 6970176441,
-    "median_jparser_mib_per_s": 562.17,
-    "median_simdjson_mib_per_s": 297.745
+    "median_jparser_decode_cpu_ns": 3697390978,
+    "median_simdjson_decode_cpu_ns": 7024308350,
+    "median_jparser_mib_per_s": 561.298,
+    "median_simdjson_mib_per_s": 295.451
   }
 }
