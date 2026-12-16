@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "claim": "implementation-model",
+  "subject": "jparser buddy partition, generation ownership, hard capacity and live-safe soft cache reclamation",
+  "bounds": {
+    "arenas": 2,
+    "arena_capacity_units": [4, 8],
+    "capacity_limit_units": 12,
+    "allocation_orders": [0, 1, 2, 3],
+    "fresh_generations": 2,
+    "source_replay_unit_bytes": 16384
+  },
+  "properties": [
+    "TypeOK", "NoStaleRelease", "LiveStorageExists", "NoOverlap", "ExactPartition",
+    "AlignedBlocks", "LiveAccounting", "CapacityBounded", "UniqueTokens",
+    "PeakCoversLive", "GradualShrink", "NoBusyDestroy", "FittingCacheRetained"
+  ],
+  "assumptions": [
+    "One owner serializes all operations on one live allocator. There is no concurrent allocator access.",
+    "Take and Release abstract their non-interleaved split/coalesce loops at an ownership boundary.",
+    "Trim, Reclaim and FinishTrim are ordered private steps within one serialized trim call.",
+    "Trim selects the largest eligible idle arena, breaking capacity ties by the lowest slot. Removal must leave reserved >= target or remove an arena larger than target; otherwise fitting arena-granularity cache slack is retained.",
+    "The target is soft, not a bound on reserved capacity. CapacityLimit remains hard; live arenas may pin storage above target.",
+    "Free lists are represented as sets. Selection within an equal arena/order list is nondeterministic.",
+    "The finite source replay uses 16 KiB units, 64/128 KiB arenas and a 192 KiB payload budget.",
+    "Generations never wrap: the implementation rejects acquire at UINT64_MAX; the model bounds fresh tokens at MaxTokens.",
+    "Released lease copies may be retried while the allocator lives. After successful destroy, all handles are invalid."
+  ],
+  "excluded": [
+    "Unbounded proof, automatic C refinement, raw pointer misuse, user writes after release and concurrent callers",
+    "Intrusive-list byte representation, pointer arithmetic, ABI, metadata alignment and compiler correctness",
+    "Out-of-memory failures and growth-time eviction of empty arenas; test_allocator.c:oom_after_idle_eviction covers both acquire and plan creation via a test-only aligned_alloc override",
+    "Requests below 16 KiB or above 128 KiB in this finite configuration, and more than two arenas/generations",
+    "Exact free-list ordering, throughput, cache-optimality, OS reclamation timing, liveness and fairness"
+  ],
+  "source_files": [
+    "tools/jparser/src/jp_alloc.c",
+    "tools/jparser/src/jp_buddy.c",
+    "tools/jparser/src/jp_alloc_internal.h",
+    "tools/jparser/include/jparser_alloc.h",
+    "tools/jparser/include/jparser.h",
+    "tools/jparser/tests/test_allocator.c",
+    "tools/jparser/tests/test_formal_replay.c",
+    "tools/jparser/formal/replay_mutations.py",
+    "tools/jparser/CMakeLists.txt",
+    "tools/jparser/ALLOCATOR.md"
+  ],
+  "action_mapping": [
+    {"action": "Init", "model": "Buddy.tla:Init", "source": "tools/jparser/src/jp_alloc.c:jparser_allocator_create"},
+    {"action": "AllocateExisting", "model": "Buddy.tla:AllocateExisting and Take", "source": "tools/jparser/src/jp_alloc.c:jparser_allocator_acquire; tools/jparser/src/jp_buddy.c:jp_buddy_take"},
+    {"action": "GrowAllocate", "model": "Buddy.tla:GrowAllocate", "source": "tools/jparser/src/jp_alloc.c:grow; tools/jparser/src/jp_buddy.c:jp_buddy_initialize and jp_buddy_take"},
+    {"action": "Release", "model": "Buddy.tla:Release and Coalesce", "source": "tools/jparser/src/jp_buddy.c:jp_buddy_lookup and jp_buddy_release; tools/jparser/src/jp_alloc.c:jparser_allocator_release"},
+    {"action": "Trim", "model": "Buddy.tla:Trim", "source": "tools/jparser/src/jp_alloc.c:jparser_allocator_trim target/epoch update"},
+    {"action": "Reclaim", "model": "Buddy.tla:Reclaim and ReclaimEligible", "source": "tools/jparser/src/jp_alloc.c:largest_idle(pool, desired) and discard_arena; growth uses target=0 outside the model"},
+    {"action": "FinishTrim", "model": "Buddy.tla:FinishTrim", "source": "tools/jparser/src/jp_alloc.c:jparser_allocator_trim completes at/below target or when no eligible idle arena remains"},
+    {"action": "Destroy", "model": "Buddy.tla:Destroy", "source": "tools/jparser/src/jp_alloc.c:jparser_allocator_destroy live-block guard"},
+    {"action": "Done", "model": "Buddy.tla:Done", "source": "Returned, destroyed allocator; no subsequent C operations are legal"}
+  ],
+  "implementation_replay": {
+    "stale": "tools/jparser/tests/test_formal_replay.c:stale_trace (allocate 16 KiB, release, reuse, stale release)",
+    "trim": "tools/jparser/tests/test_formal_replay.c:trim_trace (16/64 KiB live blocks pin 64/128 KiB arenas; target=128 KiB makes only the smaller arena reclaimable if ProtectLive is disabled; the real code must retain both)",
+    "cache": "tools/jparser/tests/test_formal_replay.c:cache_trace (allocate 16/64 KiB, release the second lease, trim to 128 KiB; PreserveCache prevents discarding the fitting 128 KiB idle arena)",
+    "recreation_regression": "tools/jparser/tests/test_formal_replay.c:recreate_trace and tests/test_allocator.c:same_capacity_recreated_arena_rejects_stale_lease cover actual backing reclamation and equal-size slot reuse. The separate C generation-reset mutation must fail; this additional regression is not claimed to be a TLC counterexample.",
+    "partition": "tools/jparser/tests/test_allocator.c:split_merge_and_reuse and randomized_lifetimes",
+    "steady_batches": "tools/jparser/tests/test_allocator.c:steady_batches_retain_fitting_cache reproduces increasing backing allocations before the trim policy repair and stable counts afterward, with a retained plan and repeated 64 KiB input batches",
+    "non_power_budget": "tools/jparser/tests/test_allocator.c:non_power_budget_clamp_and_regrowth covers target clamping, power-of-two regrowth and retained bytes",
+    "oom": "tools/jparser/tests/test_allocator.c:oom_after_idle_eviction runs only in the separate jparser_allocator_oom CMake target; production code has no failure hook"
+  },
+  "mutation": "Disable CheckGeneration to violate NoStaleRelease; disable ProtectLive to violate LiveStorageExists; disable PreserveCache to violate FittingCacheRetained. Buddy.cfg selects all properties with all three guards enabled. The named mutation configs change only their respective guard."
+}

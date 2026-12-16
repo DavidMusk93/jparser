@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Public-tree privacy gate
+        run: python3 scripts/check-public-tree.py
+
+      - name: Contract, allocator, oracles, differential
+        run: make CC=${{ matrix.cc }} test
+
+      - name: Scalar control build
+        run: make CC=${{ matrix.cc }} test-scalar
+
+      - name: Sanitizers
+        run: make CC=${{ matrix.cc }} test-asan
+
+      - name: Release build with Zig's bundled Clang/LLVM
+        run: |
+          curl -fsSL -o zig.tar.xz https://ziglang.org/download/0.17.0/zig-x86_64-linux-0.17.0.tar.xz
+          echo "1cbe9df9f27e6b78d14ccbca43b6703a404ef79ef1c463de901d7f088d4e2026  zig.tar.xz" | sha256sum -c -
+          tar xf zig.tar.xz
+          make ZIG=$PWD/zig-x86_64-linux-0.17.0/zig release
+          # The release archive must link and pass the same contract suite.
+          make CC=${{ matrix.cc }} build/libjparser.a
+          ls -l dist/jparser-*/lib
+
+  bench:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Comparison harness contract (no timing claims)
+        run: make test-bench

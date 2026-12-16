@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "claim": "implementation-model",
+  "subject": "jparser top-level projection publication and missing-key correctness",
+  "bounds": {
+    "query_keys": 2,
+    "field_events": 3,
+    "output_capacity": [0, 1, 2],
+    "field_alphabet": ["root-key-1", "root-key-2", "nested-same-key", "unselected-valid", "invalid"],
+    "field_encoding": {"0": "unselected-valid", "1": "root-a", "2": "root-b", "3": "nested-same-key", "4": "invalid"},
+    "trailing_validation": [true, false]
+  },
+  "properties": [
+    "TypeOK", "ValidationBeforePublication", "FailurePublishesNothing",
+    "ExactOrderedOccurrences", "ExactMissingKeys", "OutputWithinCapacity",
+    "CapacityAfterValidation"
+  ],
+  "assumptions": [
+    "One synchronous projection call owns its local context and output buffer; observers do not read partial hits.",
+    "A field event abstracts completion or rejection by value/jp_string. Root keys are decoded correctly before lookup.",
+    "Nested fields and unmatched root fields never invoke root record_hit.",
+    "Published means match_count-authorized hits, not physical clearing of a partially written output buffer.",
+    "Terminal Done deliberately stutters; no liveness or fairness claim is made."
+  ],
+  "excluded": [
+    "Byte-level JSON grammar, Unicode decoding, SIMD equivalence and numerical range conversion",
+    "Allocator ownership and concurrency, which have a separate model",
+    "Invalid caller pointers, concurrent output reads, process crashes",
+    "Unbounded proof or automatic refinement proof of the C implementation"
+  ],
+  "source_files": [
+    "tools/jparser/src/jp_parse.c",
+    "tools/jparser/src/jp_string.c",
+    "tools/jparser/src/jp_plan.c",
+    "tools/jparser/src/jp_internal.h",
+    "tools/jparser/include/jparser.h",
+    "tools/jparser/tests/test_jparser.c",
+    "tools/jparser/tests/test_allocator.c",
+    "tools/jparser/tests/test_formal_replay.c"
+  ],
+  "action_mapping": [
+    {"action": "Init", "model": "Projection.tla:Init", "source": "tools/jparser/src/jp_parse.c:jparser_project context initialization"},
+    {"action": "Scan", "model": "Projection.tla:Scan", "source": "tools/jparser/src/jp_parse.c:object, value, record_hit"},
+    {"action": "RejectField", "model": "Projection.tla:RejectField", "source": "tools/jparser/src/jp_parse.c:jp_fail and jparser_project error return"},
+    {"action": "Finish", "model": "Projection.tla:Finish", "source": "tools/jparser/src/jp_parse.c:jparser_project trailing-input, capacity and missing-mask checks"},
+    {"action": "PrematureReturn", "model": "Projection.tla:PrematureReturn", "source": "Deliberate mutation of tools/jparser/src/jp_parse.c:object after record_hit; absent from normal source"},
+    {"action": "Done", "model": "Projection.tla:Done", "source": "tools/jparser/src/jp_parse.c:jparser_project returned result"}
+  ],
+  "implementation_replay": {
+    "test": "tools/jparser/tests/test_formal_replay.c:projection_trace",
+    "trace": "root a, root b, capacity zero and trailing false; normal source returns INVALID_JSON, the mutant incorrectly returns OUTPUT_FULL",
+    "additional": "tools/jparser/tests/test_jparser.c:projection_and_order, limits and invalid_documents"
+  },
+  "mutation": "Projection-mutation.cfg enables PrematureReturn when every query key has been seen, without validating the remaining input."
+}
